@@ -8,7 +8,7 @@
     "start": "node tests/serve.mjs",
     "stamp": "node tools/stamp.mjs",
     "test": "node tests/engine.test.mjs && node tests/words.test.mjs",
-    "test:all": "node tests/engine.test.mjs && node tests/words.test.mjs && node tests/sync.test.mjs && node tests/english.test.mjs && node tests/guide.test.mjs && node tests/browser.test.mjs && node tests/class.test.mjs && node tests/help.test.mjs && node tests/studio.test.mjs && node tests/omr.test.mjs"
+    "test:all": "node tests/all.mjs"
   },
   "devDependencies": {
     "@fontsource/andika": "^6.0.1",

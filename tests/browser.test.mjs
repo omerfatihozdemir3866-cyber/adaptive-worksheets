@@ -66,7 +66,7 @@ const tests = {
     const p = await open(); await start(p, cfg({}));
     await p.locator('.dots button').last().click(); await p.locator('.solve-nav .primary').click();
     await p.waitForSelector('dialog[open]'); await p.locator('dialog .primary').click();
-    assert.equal((await cur(p)).i, 0);
+    await p.waitForFunction(() => App.page.params.idx === 0);
     await p.locator('.dots button').last().click(); await p.locator('.solve-nav .primary').click(); await p.locator('dialog footer button').first().click();
     await p.waitForSelector('.results'); assert.equal(await p.evaluate(() => App.page.params.result.right), 0);
   },

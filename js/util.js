@@ -30,14 +30,16 @@
     return new Promise((done) => {
       const d = h('dialog.sheet' + (cls ? '.' + cls : ''), { 'aria-labelledby': 'dlg-t' });
       let val = null;
-      const close = (v) => { val = v; d.close(); };
+      let over = false;
+      const end = () => { if (over) return; over = true; d.dispatchEvent(new Event('gone')); d.remove(); done(val); };
+      const close = (v) => { val = v; d.close(); end(); };
       d.append(
         h('header', h('h2', { id: 'dlg-t' }, title), h('button.icon', { type: 'button', 'aria-label': T.t('close'), onclick: () => close(null), html: icon('x') })),
         h('div.dlg-body', typeof body === 'function' ? body(close) : body),
         buttons && buttons.length ? h('footer', buttons.map((b) => h('button' + (b.main ? '.primary' : ''), { type: 'button', autofocus: b.main, onclick: () => close(b.value) }, b.label))) : ''
       );
       d.addEventListener('click', (e) => { if (e.target === d) close(null); });
-      d.addEventListener('close', () => { d.dispatchEvent(new Event('gone')); d.remove(); done(val); });
+      d.addEventListener('close', end); // the Escape key
       document.body.append(d); d.showModal();
     });
   }
