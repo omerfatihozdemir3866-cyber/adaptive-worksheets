@@ -52,4 +52,5 @@ const tests = {
     const p = await open({ ctx: { viewport: { width: 360, height: 700 } } }); for (const l of ['tr', 'en']) { await p.evaluate((l) => { I18n.lang = l; }, l); await p.evaluate(() => App.go('studio')); await p.locator('.palette button').first().click(); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'stüdyo ' + l); await p.evaluate((c) => App.go('live', { cfg: c }), cfg({})); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'canlı ' + l); }
   }
 };
-await run('Studio and live class', tests);
+// Build servers have no multicast, so the temporary .local names cannot be looked up there; everywhere else the default is tested.
+await run('Studio and live class', tests, process.env.CI ? { args: ['--disable-features=WebRtcHideLocalIpsWithMdns'] } : {});

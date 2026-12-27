@@ -54,7 +54,15 @@
     return kid;
   }
   function start(r) { r.started = true; r.code = E.encode(r.cfg); r.qs = E.generate(r.cfg); r.kids.forEach((k) => { k.done = k.right = 0; k.over = false; send(k.ch, { go: r.code }); }); r.draw(); }
+  /** Browsers hide the device's network address behind a temporary name until the camera is allowed, and some networks cannot
+   * look that name up. The teacher needs the camera for step 2 anyway, so ask before the connection details are made. */
+  let asked = false;
+  async function cameraFirst() {
+    if (asked) return; asked = true;
+    try { (await navigator.mediaDevices.getUserMedia({ video: true })).getTracks().forEach((t) => t.stop()); } catch (e) { /* no camera or not allowed: copy and paste still works */ }
+  }
   async function addKid(r) {
+    await cameraFirst();
     const kid = await invite(r); let cam = null, joined = false; const link = root.Setup.siteUrl() + '#live=' + kid.offer, inp = h('input.wide', { placeholder: T.t('live_paste'), 'aria-label': T.t('live_paste') }), slot = h('div');
     await dialog(T.t('live_add'), (close) => {
       let busy = false; const take = async (t) => { if (busy || joined) return; busy = true; const ok = await kid.accept(t); busy = false; if (ok) { joined = true; toast(T.t('live_ok')); close(true); } else if (!cam) toast(T.t('live_bad')); };

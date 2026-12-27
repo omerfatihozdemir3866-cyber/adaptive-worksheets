@@ -153,6 +153,7 @@ const tests = {
     await p.context().setOffline(true); await p.reload(); await p.waitForSelector('.hero');
     await p.locator('button.primary.huge').click(); assert.ok(await p.locator('.qcard').isVisible());
     await p.evaluate(() => App.go('home')); await p.locator('.go button').last().click(); assert.ok(await p.locator('.page').first().isVisible());
+    const base = p.url().split('#')[0]; await p.goto(base + 'privacy.html'); assert.equal(await p.locator('h1').first().innerText(), 'Privacy'); await p.goto(base + 'samples/form-en.jpg'); assert.ok(await p.locator('img').isVisible()); await p.goto(base + '?from=share#check'); await p.waitForSelector('.sample');
   }
 };
 // Fills the answer input of every skill with real mouse and keyboard events; all of them must be marked right

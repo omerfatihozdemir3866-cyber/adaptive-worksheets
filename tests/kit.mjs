@@ -17,7 +17,7 @@ export async function run(name, tests, launch = {}) {
       const c = await browser.newContext({ viewport: { width: 1000, height: 900 }, locale: 'tr-TR', serviceWorkers: o.sw ? 'allow' : 'block', ...o.ctx }); ctxs.push(c);
       const p = await c.newPage(); p.setDefaultTimeout(12000); p.setDefaultNavigationTimeout(30000);
       p.on('pageerror', (e) => errors.push('page error: ' + e.message));
-      p.on('console', (m) => { if (m.type() === 'error' && !/service ?worker|ERR_INTERNET_DISCONNECTED/i.test(m.text())) errors.push('console: ' + m.text()); });
+      p.on('console', (m) => { if (m.type() === 'error' && !/service ?worker|ERR_INTERNET_DISCONNECTED/i.test(m.text()) && !/favicon\.ico$/.test(m.location().url)) errors.push('console: ' + m.text() + ' ' + (m.location().url || '')); });
       await p.goto((o.url || site.url) + hash); await p.waitForSelector('#main > *'); return p;
     };
     const t0 = Date.now();
