@@ -23,7 +23,7 @@
 | **On paper** | A4 and US Letter, classic or multiple choice, answer key, weekly puzzle, listening QR codes, and a drag-and-drop studio for your own layout |
 | **For teachers** | paste a class list, print a named sheet for everyone, scan the pile one after another, class report, CSV and optional Google Sheets export, live class over local Wi-Fi without a server |
 | **For motivation** | daily streak, badges, race against your own record, report card and certificate |
-| **For everyone** | English and Turkish, easy-read letter spacing, high contrast, screen reader support, works offline as an installed app |
+| **For everyone** | English, with Turkish one tap away, easy-read letter spacing, high contrast, screen reader support, works offline as an installed app |
 
 ![A class report with the topics that need work](docs/class.png)
 ![The design studio](docs/studio.png)

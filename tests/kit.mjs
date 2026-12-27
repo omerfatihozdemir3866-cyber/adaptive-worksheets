@@ -18,7 +18,7 @@ export async function run(name, tests, launch = {}) {
       const p = await c.newPage(); p.setDefaultTimeout(12000); p.setDefaultNavigationTimeout(30000);
       p.on('pageerror', (e) => errors.push('page error: ' + e.message));
       p.on('console', (m) => { if (m.type() === 'error' && !/service ?worker|ERR_INTERNET_DISCONNECTED/i.test(m.text()) && !/favicon\.ico$/.test(m.location().url)) errors.push('console: ' + m.text() + ' ' + (m.location().url || '')); });
-      await p.goto((o.url || site.url) + hash); await p.waitForSelector('#main > *'); return p;
+      const tr = !(o.ctx && o.ctx.locale) || o.ctx.locale === 'tr-TR'; await p.goto((o.url || site.url + (tr && !o.plain ? '?lang=tr' : '')) + hash); await p.waitForSelector('#main > *'); return p;
     };
     const t0 = Date.now();
     try { await fn({ open, site, browser }); if (errors.length) throw new Error(errors.join('\n')); console.log(`  ✓ ${title} (${Date.now() - t0} ms)`); }

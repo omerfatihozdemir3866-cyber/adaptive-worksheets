@@ -25,10 +25,10 @@
       h('div.bar-end', root.Cloud.button(), h('button.lang', { type: 'button', lang: other, 'aria-label': other === 'en' ? 'Switch to English' : 'Türkçeye geç', onclick: () => setLang(other) }, other.toUpperCase()), h('button.icon', { type: 'button', 'aria-label': T.t('settings'), html: icon('gear'), onclick: settings })));
     document.getElementById('skip').textContent = T.t('skip');
   }
-  function setLang(l) { T.lang = l; S.data.lang = l; S.save(); applyPrefs(); render(); }
+  function setLang(l) { if (/[?&]lang=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash); T.lang = l; S.data.lang = l; S.save(); applyPrefs(); render(); }
   function settings() {
     const sw = (k, prop) => root.Setup.check(k, k + '_h', () => !!S.data.a11y[prop], (v) => { S.data.a11y[prop] = v; S.save(); applyPrefs(); });
-    dialog(T.t('settings'), (close) => h('div.settings', h('h3', T.t('language')), root.Setup.segment(T.t('language'), [['tr', 'Türkçe'], ['en', 'English']], T.lang, (l) => { close(); setLang(l); }),
+    dialog(T.t('settings'), (close) => h('div.settings', h('h3', T.t('language')), root.Setup.segment(T.t('language'), [['en', 'English'], ['tr', 'Türkçe']], T.lang, (l) => { close(); setLang(l); }),
       h('h3', T.t('paper')), root.Setup.segment(T.t('paper'), [['A4', 'A4'], ['Letter', 'US Letter']], root.Setup.paper(), (v) => { S.data.paper = v; S.save(); applyPrefs(); if (now.name === 'print' || now.name === 'design') render(true); }),
       sw('set_dys', 'dys'), sw('set_con', 'con'), root.Sound ? sw('set_snd', 'snd') : null, root.Voice && root.Voice.canSpeak() ? sw('set_read', 'read') : null,
       root.Cloud.panel(close),
@@ -96,7 +96,9 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     S.load();
-    T.lang = S.data.lang || (/^tr/i.test(navigator.language || '') ? 'tr' : 'en');
+    // English first. A link can ask for another language (?lang=tr), so a homework link opens in the language it was made in.
+    const asked = new URLSearchParams(location.search).get('lang');
+    if (T.LANGS.includes(asked)) { T.lang = asked; if (!S.data.lang) { S.data.lang = asked; S.save(); } } else T.lang = S.data.lang || 'en';
     applyPrefs();
     addEventListener('hashchange', () => { if (internal) { internal = false; return; } route(); });
     route();

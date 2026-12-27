@@ -65,7 +65,7 @@ await run('Reading answer sheets', tests);
   writeFileSync(OUT + 'cam.mjpeg', Buffer.concat(Array(30).fill(bin(jpg)))); writeFileSync(OUT + 'serial.mjpeg', Buffer.concat(serial.flatMap((j) => Array(60).fill(bin(j)))));
   const live = async (file, title, fn) => {
     const b = await chromium.launch({ executablePath: exe, args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', `--use-file-for-fake-video-capture=${OUT}${file}`] });
-    const p = await (await b.newContext({ locale: 'tr-TR', permissions: ['camera'], viewport: { width: 900, height: 900 } })).newPage(); p.setDefaultTimeout(30000); await p.goto(site.url + '#check');
+    const p = await (await b.newContext({ locale: 'tr-TR', permissions: ['camera'], viewport: { width: 900, height: 900 } })).newPage(); p.setDefaultTimeout(30000); await p.goto(site.url + '?lang=tr#check');
     try { await fn(p); console.log('  ✓ ' + title); }
     catch (e) { process.exitCode = 1; await p.screenshot({ path: OUT + 'cam-error.png' }); console.log(`  ✗ ${title}`, String(e).slice(0, 300), await p.locator('.cam-status').innerText({ timeout: 500 }).catch(() => '')); }
     await b.close();

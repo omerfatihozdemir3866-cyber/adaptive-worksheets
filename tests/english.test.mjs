@@ -11,11 +11,17 @@ const leftovers = () => {
   return [...new Set(seen)].filter((s) => words.test(s.replace(/Türkçe|Turkish lira/g, ''))).slice(0, 8);
 };
 const tests = {
-  async 'first visit: language, currency and paper follow the browser'({ open }) {
-    for (const [locale, lang, cur, paper] of [['en-US', 'en', 'USD', 'Letter'], ['en-GB', 'en', 'GBP', 'A4'], ['de-DE', 'en', 'EUR', 'A4'], ['tr-TR', 'tr', 'TRY', 'A4']]) {
-      const p = await open({ ctx: { locale } }); assert.deepEqual(await p.evaluate(() => [document.documentElement.lang, Setup.defaultCur(), Setup.paper()]), [lang, cur, paper], locale);
+  async 'first visit is in English everywhere; currency and paper follow the browser'({ open }) {
+    for (const [locale, lang, cur, paper] of [['en-US', 'en', 'USD', 'Letter'], ['en-GB', 'en', 'GBP', 'A4'], ['de-DE', 'en', 'EUR', 'A4'], ['tr-TR', 'en', 'TRY', 'A4']]) {
+      const p = await open({ ctx: { locale }, plain: true }); assert.deepEqual(await p.evaluate(() => [document.documentElement.lang, Setup.defaultCur(), Setup.paper()]), [lang, cur, paper], locale);
     }
     const p = await open(US); await p.locator('.lang').click(); assert.equal(await p.evaluate(() => document.documentElement.lang), 'tr'); await p.reload(); await p.waitForSelector('#main > *'); assert.equal(await p.evaluate(() => document.documentElement.lang), 'tr', 'the choice is remembered');
+  },
+  async 'links keep the language they were made in, and the visitor can still switch'({ open, site }) {
+    const t = await open(); const link = await t.evaluate(() => Setup.siteUrl()); assert.equal(link, site.url + '?lang=tr'); await t.locator('.lang').click(); assert.equal(await t.evaluate(() => Setup.siteUrl()), site.url);
+    await t.reload(); await t.waitForSelector('#main > *'); assert.equal(await t.evaluate(() => document.documentElement.lang), 'en', 'switching wins over the link after a reload');
+    const k = await open({ ...US, url: link }, '#t=' + (await t.evaluate(() => Engine.encode({ type: 'mc', grade: 2, diff: 1, cur: 'TRY', seed: 3, total: 10, skills: ['add_c'] })))); assert.equal(await k.evaluate(() => document.documentElement.lang), 'tr'); await k.waitForSelector('.homework');
+    const bad = await open({ ...US, url: site.url + '?lang=__proto__' }); assert.equal(await bad.evaluate(() => document.documentElement.lang), 'en');
   },
   async 'no Turkish on any page, dialog, sheet or spoken text'({ open }) {
     const p = await open(US), look = async (where) => assert.deepEqual(await p.evaluate(leftovers), [], where); await look('home');

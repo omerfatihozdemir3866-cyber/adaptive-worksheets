@@ -2,7 +2,7 @@
 
 **Çocuğun yanlışlarından öğrenen ilkokul çalışma kâğıtları.** Kâğıdı yazdırın, çocuk kurşun kalemle işaretlesin, telefonla okutun; yeni kâğıt yanlış yapılan konulardan hazırlansın. Ücretsiz, açık kaynak, üyeliksiz; her şey tarayıcınızda çalışır.
 
-### [Uygulamayı aç](https://omerfatihozdemir3866-cyber.github.io/adaptive-worksheets/) · [Örnek formla okuyucuyu dene](https://omerfatihozdemir3866-cyber.github.io/adaptive-worksheets/#check) · [English](README.md)
+### [Uygulamayı aç](https://omerfatihozdemir3866-cyber.github.io/adaptive-worksheets/?lang=tr) · [Örnek formla okuyucuyu dene](https://omerfatihozdemir3866-cyber.github.io/adaptive-worksheets/?lang=tr#check) · [English](README.md)
 
 ![Konu seç, yazdır, işaretle, kamerayla okut, hatanın nedenini gör, yeni kâğıt yazdır](docs/demo.gif)
 
@@ -16,7 +16,7 @@
 - **Ekranda:** saat ayarlama, kesir boyama, sesli okuma, sesle cevap, karalama alanı, onluk bloklar, abaküs, adım adım görsel çözüm
 - **Kâğıtta:** A4 ve US Letter, klasik ya da şıklı, cevap anahtarı, haftanın bulmacası, sürükle-bırak tasarım stüdyosu
 - **Öğretmene:** isimli kâğıtlar, seri tarama, sınıf raporu, Excel/CSV, isteğe bağlı Google E-Tablolar, sunucusuz canlı sınıf
-- **Herkese:** Türkçe ve İngilizce, okunaklı yazı, yüksek karşıtlık, ekran okuyucu desteği, internetsiz çalışma
+- **Herkese:** İngilizce ve Türkçe (site İngilizce açılır, sağ üstteki **TR** düğmesiyle Türkçeye geçilir), okunaklı yazı, yüksek karşıtlık, ekran okuyucu desteği, internetsiz çalışma
 
 ## Kendi bilgisayarınızda
 

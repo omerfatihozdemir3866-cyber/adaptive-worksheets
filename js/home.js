@@ -68,7 +68,7 @@
   }
   const check = (key, sub, get, set) => h('label.switch', h('input', { type: 'checkbox', checked: get(), onchange: (e) => set(e.target.checked) }), h('span', T.t(key), sub ? h('small', T.t(sub)) : null));
 
-  const siteUrl = () => location.href.split('#')[0];
+  const siteUrl = () => location.href.split(/[?#]/)[0] + (T.lang === 'en' ? '' : '?lang=' + T.lang);
   const online = () => /^https?:$/.test(location.protocol) && !/^(localhost|127\.|\[::1\])/.test(location.hostname);
   function linkDialog(title, url, note) {
     const inp = h('input.wide', { value: url, readonly: true, 'aria-label': title, onfocus: (e) => e.target.select() });
