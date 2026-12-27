@@ -1,0 +1,39 @@
+{
+  "name": "adaptive-worksheets",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Printable primary school worksheets that adapt to a child's mistakes, with in-browser answer sheet scanning",
+  "license": "MIT",
+  "scripts": {
+    "start": "node tests/serve.mjs",
+    "stamp": "node tools/stamp.mjs",
+    "test": "node tests/engine.test.mjs && node tests/words.test.mjs",
+    "test:all": "node tests/engine.test.mjs && node tests/words.test.mjs && node tests/sync.test.mjs && node tests/english.test.mjs && node tests/guide.test.mjs && node tests/browser.test.mjs && node tests/class.test.mjs && node tests/help.test.mjs && node tests/studio.test.mjs && node tests/omr.test.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/andika": "^6.0.1",
+    "@techstark/opencv-js": "^4.5.2",
+    "jsqr": "^1.4.0",
+    "playwright-core": "^1.66.1",
+    "qrcode-generator": "^2.0.4"
+  },
+  "keywords": [
+    "education",
+    "worksheet-generator",
+    "math",
+    "omr",
+    "adaptive-learning",
+    "primary-school"
+  ],
+  "homepage": "https://omerfatihozdemir3866-cyber.github.io/adaptive-worksheets/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/omerfatihozdemir3866-cyber/adaptive-worksheets.git"
+  },
+  "main": "js/topics/index.js",
+  "files": [
+    "js/engine.js",
+    "js/topics/",
+    "LICENSE"
+  ]
+}

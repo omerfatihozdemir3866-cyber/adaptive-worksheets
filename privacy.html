@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Worksheet Maker</title>
+<meta name="description" content="What Worksheet Maker stores, where it stores it, and what it never does.">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<style>main{max-width:760px}section{margin:0 0 2.500rem}h2{margin-top:1.600rem}li{margin:.3rem 0}</style>
+</head>
+<body>
+<main>
+<section>
+<h1>Privacy</h1>
+<p class="hint">Last updated: 27 December 2026 · <a href="#tr">Türkçe</a> · <a href="./">Back to the app</a></p>
+<p>Worksheet Maker is a free, open-source web app. It has no accounts, no ads, no analytics and no server of its own. The site is a set of static files hosted on GitHub Pages; like any web host, GitHub may log the IP addresses of visitors.</p>
+<h2>What stays on your device</h2>
+<p>Results, the report card, class lists, designs and settings are kept in your browser's storage. You can erase them at any time in the settings.</p>
+<h2>Camera</h2>
+<p>Sheets are read inside your browser. Camera images and photos are never uploaded and never saved.</p>
+<h2>Microphone</h2>
+<p>Answering by voice is optional. Your browser turns speech into text, and some browsers send the audio to their own servers to do so. The app asks before it does this for the first time and does not record audio.</p>
+<h2>Live class</h2>
+<p>Devices connect to each other directly on the local network. Student names and answers go only to the teacher's device.</p>
+<h2>Google Drive and Google Sheets (optional)</h2>
+<ul>
+<li>Nothing is sent to Google unless you choose to connect. Google's sign-in script is loaded only then.</li>
+<li>The app asks for one permission, <code>drive.file</code>: it can only see and change files that it created itself.</li>
+<li>If you connect, it keeps one backup file, <code>worksheet-maker-data.json</code>, in your own Drive. It holds results, class lists (including student names) and designs. If you export a class report, it creates one spreadsheet, <code>Worksheet Maker - Class Gradebook</code>.</li>
+<li>The data goes from your browser straight to your own Google account. The developers never receive it, and it is not used for anything else, shared or sold.</li>
+<li>The access token is kept in memory only and is gone when you close the page. “Disconnect” in the settings withdraws the permission; you can also remove it in your Google Account, and delete both files in Drive.</li>
+</ul>
+<h2>Children and schools</h2>
+<p>The app never asks children for an account or contact details. Teachers who enter student names or connect Google should follow their school's rules; initials or numbers work just as well as names.</p>
+<h2>Questions</h2>
+<p>Open an issue in the project's GitHub repository. Please do not include personal data in an issue.</p>
+</section>
+<section id="tr" lang="tr">
+<h1>Gizlilik</h1>
+<p>Çalışma Kâğıdı ücretsiz ve açık kaynaklı bir web uygulamasıdır. Üyelik, reklam, izleme ve kendine ait bir sunucusu yoktur. Site GitHub Pages üzerinde durur; her barındırma hizmeti gibi GitHub da ziyaretçilerin IP adreslerini kaydedebilir.</p>
+<ul>
+<li><b>Kayıtlar:</b> Sonuçlar, karne, sınıf listeleri, tasarımlar ve ayarlar tarayıcınızda saklanır; ayarlardan silebilirsiniz.</li>
+<li><b>Kamera:</b> Kâğıtlar tarayıcınızın içinde okunur. Görüntüler yüklenmez ve kaydedilmez.</li>
+<li><b>Mikrofon:</b> Sesle cevap isteğe bağlıdır. Bazı tarayıcılar sesi yazıya çevirmek için kendi sunucularına gönderir; uygulama ilk kullanımda sorar ve ses kaydetmez.</li>
+<li><b>Canlı sınıf:</b> Cihazlar yerel ağda birbirine doğrudan bağlanır; adlar ve cevaplar yalnızca öğretmenin cihazına gider.</li>
+<li><b>Google Drive ve E-Tablolar (isteğe bağlı):</b> Siz bağlanmadıkça Google’a hiçbir şey gönderilmez. Uygulama yalnızca kendi oluşturduğu dosyaları görebilir (<code>drive.file</code>). Yedek dosyası ve sınıf not defteri, öğrenci adları dâhil, kendi Google hesabınızda durur; geliştiriciler bunları almaz. Ayarlardaki “Bağlantıyı kes” izni geri alır; dosyaları Drive’dan silebilirsiniz.</li>
+<li><b>Çocuklar ve okullar:</b> Çocuklardan hesap ya da iletişim bilgisi istenmez. Öğrenci adı giren veya Google’a bağlanan öğretmenler okullarının kurallarına uymalıdır; ad yerine numara da kullanılabilir.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>
