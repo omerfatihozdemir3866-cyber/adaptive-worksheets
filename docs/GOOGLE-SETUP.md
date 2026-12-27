@@ -1,6 +1,6 @@
 # Turning on Google Drive backup and Sheets export
 
-This is optional and only the person who publishes the site has to do it, once. Until then the Google buttons are hidden and everything else works.
+This is optional and only the person who publishes the site has to do it, once. The ID in `js/config.js` only works on this project's own site. On your copy, replace it with your own, or set it to `''` to hide the Google buttons; everything else works without it.
 
 1. Open the [Google Cloud console](https://console.cloud.google.com/) and create a project.
 2. **APIs & Services → Library**: enable **Google Drive API** and **Google Sheets API**.

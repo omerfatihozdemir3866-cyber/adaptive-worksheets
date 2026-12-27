@@ -28,7 +28,7 @@ const fakeGoogle = () => {
   };
   return g;
 };
-const device = async (browser, site, g) => { const c = await browser.newContext({ locale: 'en-US', viewport: { width: 1000, height: 900 }, serviceWorkers: 'block' }); if (g) await g.attach(c); const p = await c.newPage(); p.setDefaultTimeout(8000); await p.goto(site.url); await p.waitForSelector('#main > *'); return p; };
+const device = async (browser, site, g) => { const off = () => { Object.defineProperty(window, 'CONFIG', { get: () => ({ googleClientId: '', supportUrl: '' }), set() {} }); }; const c = await browser.newContext({ locale: 'en-US', viewport: { width: 1000, height: 900 }, serviceWorkers: 'block' }); if (g) await g.attach(c); else await c.addInitScript(off); const p = await c.newPage(); p.setDefaultTimeout(8000); await p.goto(site.url); await p.waitForSelector('#main > *'); return p; };
 const solve = (p, seed, skill, wrong) => p.evaluate(([c, w]) => { const qs = Engine.generate(c), t = { cfg: c, questions: qs, responses: qs.map((q, i) => (i < w ? q.answer + 1 : q.answer)), idx: 0, elapsed: 9, checked: [] }; App.finish(t); }, [cfg({ seed, skills: [skill], cur: 'USD' }), wrong]);
 const summary = (p) => p.evaluate(() => ({ log: Store.data.log.length, solved: Progress.solved(), stats: Store.data.stats, classes: Store.data.classes.map((c) => [c.name, c.students.length, Object.keys((c.tests[0] || { results: {} }).results).length]) }));
 const connect = async (p) => { await p.locator('.cloud-btn').click(); await p.locator('dialog .primary').click(); await p.waitForSelector('.cloud-btn[data-state=ok]'); };
@@ -43,8 +43,8 @@ const tests = {
   },
   async 'backup file: export, restore on another device, bring back a deleted class'({ browser, site }) {
     const [a, b] = await Promise.all([device(browser, site), device(browser, site)]); await solve(a, 1, 'add_c', 3); await a.evaluate(() => { Store.data.classes = [{ id: 'k1', mod: Date.now(), name: '3-A', students: ['Emma', 'Liam'], tests: [] }]; Store.save(); }); assert.equal(await a.locator('.cloud-btn').count(), 0, 'no Google button without a client ID');
-    await a.locator('#bar .icon').last().click(); const [dl] = await Promise.all([a.waitForEvent('download'), a.locator('text=Download backup').click()]), file = await dl.path(), raw = readFileSync(file, 'utf8'); assert.ok(!/base64|"cfg"/.test(raw));
-    const load = async (p, name, body) => { await p.evaluate(() => App.go('home')); await p.locator('#bar .icon').last().click(); await p.setInputFiles('dialog input[type=file]', { name, mimeType: 'application/json', buffer: Buffer.from(body) }); };
+    await a.locator('#bar .icon:not(.cloud-btn)').last().click(); const [dl] = await Promise.all([a.waitForEvent('download'), a.locator('text=Download backup').click()]), file = await dl.path(), raw = readFileSync(file, 'utf8'); assert.ok(!/base64|"cfg"/.test(raw));
+    const load = async (p, name, body) => { await p.evaluate(() => App.go('home')); await p.locator('#bar .icon:not(.cloud-btn)').last().click(); await p.setInputFiles('dialog input[type=file]', { name, mimeType: 'application/json', buffer: Buffer.from(body) }); };
     await solve(b, 2, 'sub_b', 0); await load(b, 'x.json', raw); await b.waitForFunction(() => Store.data.classes.length === 1); await load(b, 'x.json', raw).catch(() => {}); const s = await summary(b); assert.deepEqual([s.log, s.solved, s.stats.add_c.wrong, s.classes], [2, 20, 3, [['3-A', 2, 0]]]);
     await b.keyboard.press('Escape'); await b.evaluate(() => { Store.data.gone.k1 = Date.now(); Store.data.classes = []; Store.save(); }); await load(b, 'x.json', raw); await b.waitForFunction(() => Store.data.classes.length === 1);
     await load(b, 'x.json', '{"app":"other"}'); await b.waitForFunction(() => /not a backup/.test(document.getElementById('toast').textContent)); await a.context().close(); await b.context().close();
@@ -56,7 +56,7 @@ const tests = {
     assert.equal(g.files.length, 1); const [x, y] = [await summary(a), await summary(b)]; assert.deepEqual(x, y); assert.deepEqual([x.solved, x.stats.add_c.wrong], [20, 7]);
     await solve(a, 3, 'mul_t', 0); await a.waitForFunction(() => document.querySelector('.cloud-btn').dataset.state === 'ok'); for (let i = 0; i < 40 && JSON.parse(g.files[0].body).log.length < 3; i++) await a.waitForTimeout(150); assert.equal(JSON.parse(g.files[0].body).log.length, 3, 'syncs by itself after a test');
     g.fail = 401; await solve(b, 4, 'mul_t', 0); await b.waitForSelector('.cloud-btn[data-state=wait]'); g.fail = 0; await b.locator('.cloud-btn').click(); await b.waitForSelector('.cloud-btn[data-state=ok]'); assert.equal((await summary(b)).log, 4);
-    await b.locator('#bar .icon').last().click(); await b.locator('text=Disconnect').click(); assert.equal(await b.evaluate(() => revoked), 'tok'); assert.ok(!(await b.evaluate(() => localStorage.getItem('ck.v1'))).includes('tok"')); await a.context().close(); await b.context().close();
+    await b.locator('#bar .icon:not(.cloud-btn)').last().click(); await b.locator('text=Disconnect').click(); assert.equal(await b.evaluate(() => revoked), 'tok'); assert.ok(!(await b.evaluate(() => localStorage.getItem('ck.v1'))).includes('tok"')); await a.context().close(); await b.context().close();
   },
   async 'Sheets: a class test becomes one tab, exporting again updates it'({ browser, site }) {
     const g = fakeGoogle(), p = await device(browser, site, g); await connect(p);

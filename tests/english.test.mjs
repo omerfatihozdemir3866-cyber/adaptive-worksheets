@@ -19,7 +19,7 @@ const tests = {
   },
   async 'no Turkish on any page, dialog, sheet or spoken text'({ open }) {
     const p = await open(US), look = async (where) => assert.deepEqual(await p.evaluate(leftovers), [], where); await look('home');
-    assert.equal(await p.locator('.chip', { hasText: 'Turkish' }).count(), 0); await p.locator('#bar .icon').click(); await look('settings'); await p.keyboard.press('Escape');
+    assert.equal(await p.locator('.chip', { hasText: 'Turkish' }).count(), 0); await p.locator('#bar .icon:not(.cloud-btn)').click(); await look('settings'); await p.keyboard.press('Escape');
     const skills = await p.evaluate(() => Engine.SKILLS.filter((s) => Setup.offered(s)));
     for (const type of ['open', 'mc']) for (const s of skills) {
       const c = await p.evaluate(([s, type]) => { const c = { type, grade: Math.max(...Engine.SKILL[s].grades), diff: 2, cur: 'USD', seed: 9, skills: [s], total: 10 }; App.solve(c, {}); return c; }, [s, type]); await look('solve ' + s);

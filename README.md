@@ -32,7 +32,7 @@
 
 Download the project and open `index.html`. That is all; there is nothing to install or build. For the camera, installing as an app and sharing links, serve it over HTTPS (GitHub Pages works well) or run `npm start`.
 
-Google Drive backup and Sheets export are off until you add your own free client ID: [docs/GOOGLE-SETUP.md](docs/GOOGLE-SETUP.md).
+Google Drive backup and Sheets export need a client ID that belongs to the site's address. On your own copy, add your own free one or leave it empty to hide the buttons: [docs/GOOGLE-SETUP.md](docs/GOOGLE-SETUP.md).
 
 ## Use the question engine in Node
 

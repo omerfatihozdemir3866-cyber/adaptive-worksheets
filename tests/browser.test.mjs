@@ -98,7 +98,7 @@ const tests = {
   async 'language, easy-read type and contrast change at once and are remembered'({ open }) {
     const p = await open(); await p.locator('.lang').click();
     assert.match(await p.locator('.hero h1').innerText(), /Worksheet/); assert.equal(await p.locator('html').getAttribute('lang'), 'en');
-    await p.locator('.bar-end .icon').click(); await p.locator('.settings .switch').nth(0).click(); await p.locator('.settings .switch').nth(1).click(); await p.keyboard.press('Escape');
+    await p.locator('.bar-end .icon:not(.cloud-btn)').click(); await p.locator('.settings .switch').nth(0).click(); await p.locator('.settings .switch').nth(1).click(); await p.keyboard.press('Escape');
     await p.reload(); await p.waitForSelector('.hero');
     assert.equal(await p.locator('html').getAttribute('class'), 'dys con'); assert.match(await p.locator('.hero h1').innerText(), /Worksheet/);
     await p.screenshot({ path: OUT + 'contrast.png' });
